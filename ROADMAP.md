@@ -25,6 +25,10 @@ No roadmap items are currently listed as in progress.
 
 - **Remember queue filters.** Keep the selected filters and sort order when staff return to the queue from a ticket.
 - **Notify supporting technicians.** Review existing assignment notifications and consider sending supporting technicians a direct ticket link when they are added.
+- **Warn before sending an outdated reply.** Alert staff if a customer or colleague has replied since they opened the ticket, and keep their draft while they review the latest conversation.
+- **Report customer satisfaction over time.** Use existing ticket feedback to show ratings, response counts and response rates by period, with a company filter.
+- **Ask conditional questions in customer forms.** Show follow-up fields based on the request type or earlier answers, such as a printer name and error code for a printer issue.
+- **Add approval steps for selected requests.** Let designated approvers approve or decline requests such as access changes or purchases before work proceeds.
 
 ## Recently released
 
