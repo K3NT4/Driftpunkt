@@ -10,9 +10,9 @@ No roadmap items are currently listed as in progress.
 
 - **Put ticket settings first.** Remove the “Next step” callout above Ticket settings so staff can reach the settings directly.
 - **Show all assigned technicians.** Make the names of the primary and supporting technicians available in the assigned-ticket list and ticket detail view, including when the list shows a count such as “+1”.
+- **Match email replies by thread.** Link staff replies to the correct ticket even when the ticket number has been removed from the email.
 - **Reply templates.** Ready-made replies that technicians and coordinators can insert, edit and send, with placeholders such as customer name and ticket number.
-- **Major incidents.** Link reports about the same problem to one main ticket, then update and resolve them together.
-- **Ongoing disruptions on the status page.** Show current outages on the status page and in the customer portal, not only planned maintenance.
+- **Major incidents and service status.** Link reports about the same disruption to one main ticket so staff can update and resolve them together. Show the disruption on the status page and in the customer portal.
 - **Tickets linked to inventory.** Connect a ticket to a computer or other device and see each device's ticket history.
 
 ## Later
@@ -20,6 +20,11 @@ No roadmap items are currently listed as in progress.
 - **Time tracking.** Log time on tickets, mark it as billable or not, and see time per company in monthly reports.
 - **Recurring tickets.** Create routine tickets automatically on a schedule, such as a weekly backup check.
 - **Integrations.** An API that can create tickets, and webhooks for monitoring tools and chat notifications.
+
+## Ideas to explore
+
+- **Remember queue filters.** Keep the selected filters and sort order when staff return to the queue from a ticket.
+- **Notify supporting technicians.** Review existing assignment notifications and consider sending supporting technicians a direct ticket link when they are added.
 
 ## Recently released
 
