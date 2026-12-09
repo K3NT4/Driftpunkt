@@ -1,10 +1,12 @@
 # Roadmap
 
-What we plan to work on next. This is a direction, not a promise: there are no dates, and the order may change.
+Track what's in progress, what's planned, and what's shipped. Priorities may change as work progresses.
 
-New features will be **off by default**. A super administrator turns them on under **Features**, so existing installations look and behave the same after upgrading.
+## In progress
 
-## Next
+No roadmap items are currently listed as in progress.
+
+## Planned next
 
 - **Reply templates.** Ready-made replies that technicians and coordinators can insert, edit and send, with placeholders such as customer name and ticket number.
 - **Major incidents.** Link reports about the same problem to one main ticket, then update and resolve them together.
@@ -24,8 +26,8 @@ New features will be **off by default**. A super administrator turns them on und
 - **2.0.2** – More control over the technician dashboard and menu counts.
 - **2.0.1** – Custom addons for the homepage, customer portal and technician dashboard.
 
-See the release notes for details.
+See [GitHub Releases](https://github.com/K3NT4/Driftpunkt/releases) for release notes and downloads.
 
 ## Suggestions
 
-Missing something? Open an issue using the **Feature or improvement** template.
+Missing something? [Suggest a feature or improvement](https://github.com/K3NT4/Driftpunkt/issues/new?template=feature-or-improvement.md).

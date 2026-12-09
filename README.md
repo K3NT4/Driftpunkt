@@ -18,6 +18,10 @@ Before upgrading to 2.0, follow the [live-server upgrade checklist (English)](do
 
 For a new installation, start with [INSTALL.md (English)](INSTALL.md): Debian 13 and NAS instructions with explicit fresh-database protection and hidden administrator password input.
 
+## Development roadmap
+
+[In progress](ROADMAP.md#in-progress) · [Planned next](ROADMAP.md#planned-next) · [Later](ROADMAP.md#later) · [Recently released](ROADMAP.md#recently-released)
+
 ## New in 2.0.4
 
 - Coordinator queue Open buttons keep readable text colours across all portal themes.
