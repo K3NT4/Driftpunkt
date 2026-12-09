@@ -8,6 +8,8 @@ No roadmap items are currently listed as in progress.
 
 ## Planned next
 
+- **Put ticket settings first.** Remove the “Next step” callout above Ticket settings so staff can reach the settings directly.
+- **Show all assigned technicians.** Make the names of the primary and supporting technicians available in the assigned-ticket list and ticket detail view, including when the list shows a count such as “+1”.
 - **Reply templates.** Ready-made replies that technicians and coordinators can insert, edit and send, with placeholders such as customer name and ticket number.
 - **Major incidents.** Link reports about the same problem to one main ticket, then update and resolve them together.
 - **Ongoing disruptions on the status page.** Show current outages on the status page and in the customer portal, not only planned maintenance.
