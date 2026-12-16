@@ -8,7 +8,8 @@ No roadmap items are currently listed as in progress.
 
 ## Planned next
 
-- **Put ticket settings first.** Remove the “Next step” callout above Ticket settings so staff can reach the settings directly.
+- **Manage “Next step” from the admin page.** Show the callout above Ticket settings by default. Give admins a setting to hide it for everyone or turn it back on.
+- **Move tickets before removing a company.** Let admins and super admins transfer all of a company's tickets to another company under the same parent company before removing the original company.
 - **Show all assigned technicians.** Make the names of the primary and supporting technicians available in the assigned-ticket list and ticket detail view, including when the list shows a count such as “+1”.
 - **Match email replies by thread.** Link staff replies to the correct ticket even when the ticket number has been removed from the email.
 - **Reply templates.** Ready-made replies that technicians and coordinators can insert, edit and send, with placeholders such as customer name and ticket number.
@@ -17,6 +18,7 @@ No roadmap items are currently listed as in progress.
 
 ## Later
 
+- **Compact text formatting tools.** Arrange the comment editor's formatting controls in fewer rows so there is more room to write.
 - **Time tracking.** Log time on tickets, mark it as billable or not, and see time per company in monthly reports.
 - **Recurring tickets.** Create routine tickets automatically on a schedule, such as a weekly backup check.
 - **Integrations.** An API that can create tickets, and webhooks for monitoring tools and chat notifications.
