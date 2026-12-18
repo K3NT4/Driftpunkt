@@ -7,7 +7,7 @@ For a new installation, start with [INSTALL.md](../INSTALL.md). Debian 13 is sup
 ## Requirements
 
 - Debian with shell access and `sudo`.
-- PHP 8.4.27 or later within 8.4, or PHP 8.5.12 or later within 8.5.
+- PHP 8.4.29 or later within 8.4, or PHP 8.5.14 or later within 8.5.
 - Composer 2, Apache 2 with `mod_rewrite`, and MariaDB 10.11 or later.
 - A writable `var/` directory for cache, logs, attachments and shared files.
 - `PHP_CLI_BINARY=/usr/bin/php`, or the actual server PHP CLI binary.

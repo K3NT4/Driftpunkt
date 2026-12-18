@@ -184,7 +184,7 @@ The supplied stack has **application code inside the image**. Web code replaceme
 
 Older custom stacks sharing **the entire application directory** may use the controlled superadmin update workflow with backups, maintenance and required post-update steps. Do not mix this with image-based deployment. See the [2.0 upgrade checklist](upgrade_to_2_0_0.md).
 
-PHP must meet the documented 8.4.27/8.5.12 series minimums for the security fixes. App archives and Composer do not replace PHP. Rebuild with `--pull` and recreate both services; plan downtime and keep maintenance active. Stop if the base image cannot be fetched. See [PHP updates and verification](installation_and_deployment.md#update-the-php-engine), including actual web PHP and the temporary AMD64-only fallback where an upstream manifest is missing.
+PHP must meet the documented 8.4.29/8.5.14 series minimums for the security fixes. App archives and Composer do not replace PHP. Rebuild with `--pull` and recreate both services; plan downtime and keep maintenance active. Stop if the base image cannot be fetched. See [PHP updates and verification](installation_and_deployment.md#update-the-php-engine), including actual web PHP and the temporary AMD64-only fallback where an upstream manifest is missing.
 
 Manual shell upgrade:
 

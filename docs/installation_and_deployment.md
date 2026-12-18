@@ -6,7 +6,7 @@ For an existing installation, use the [2.0.1 upgrade checklist](upgrade_to_2_0_1
 
 ## Prerequisites
 
-- PHP 8.4.27 or later within 8.4, or PHP 8.5.12 or later within 8.5; Composer 2; MariaDB 10.11 or later.
+- PHP 8.4.29 or later within 8.4, or PHP 8.5.14 or later within 8.5; Composer 2; MariaDB 10.11 or later.
 - Extensions: `ctype`, `curl`, `fileinfo`, `gd` with JPEG/PNG/FreeType, `iconv`, `intl`, `mbstring`, `pdo`, `pdo_mysql`, `xml`, `zip`.
 - A MariaDB `DATABASE_URL` outside `APP_ENV=test`; with `mysql://`, `serverVersion` must contain `mariadb`.
 - `PHP_CLI_BINARY` set to the actual CLI binary, commonly `/usr/bin/php`, for jobs started from Apache/mod_php.
@@ -178,7 +178,7 @@ Restart the site's actual PHP service: for example `php8.4-fpm`, `php8.5-fpm` or
 
 ### Docker/NAS
 
-The Dockerfile uses PHP 8.4.27. Existing containers/cached images may still use an older engine. From the project root with NAS configuration:
+The Dockerfile uses PHP 8.4.29. Existing containers/cached images may still use an older engine. From the project root with NAS configuration:
 
 ```bash
 docker compose -f deploy/nas/compose.yaml --env-file deploy/nas/.env build --pull app &&
@@ -196,7 +196,7 @@ If pulling fails, stop; do not fall back to an older PHP tag or stale applicatio
 ```bash
 if [ "$(docker version --format '{{.Server.Arch}}')" = amd64 ]; then
   docker compose -f deploy/nas/compose.yaml --env-file deploy/nas/.env build --pull \
-    --build-arg PHP_BASE_IMAGE=docker.io/amd64/php:8.4.27-apache app &&
+    --build-arg PHP_BASE_IMAGE=docker.io/amd64/php:8.4.29-apache app &&
     docker compose -f deploy/nas/compose.yaml --env-file deploy/nas/.env up -d --force-recreate app scheduler
 else
   printf '%s\n' 'Avbryter: denna tillfälliga image kräver AMD64.' >&2

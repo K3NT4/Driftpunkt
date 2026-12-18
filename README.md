@@ -12,7 +12,7 @@ This public repository distributes release archives, documentation, and selected
 The screenshots may show the Swedish interface. Language and branding can be changed after installation through the running application and its environment-specific configuration.
 The gallery shows Driftpunkt 2.0 with synthetic demonstration accounts and tickets; it contains no live customer data.
 
-**Stable release: 2.0.4** · [Download releases](https://github.com/K3NT4/Driftpunkt/releases/latest) · [Install](INSTALL.md) · [Upgrade](docs/upgrade_to_2_0_1.md) · [Roadmap](ROADMAP.md)
+**Stable release: 2.0.5** · [Download releases](https://github.com/K3NT4/Driftpunkt/releases/latest) · [Install](INSTALL.md) · [Upgrade](#upgrade-an-existing-installation) · [Roadmap](ROADMAP.md)
 
 Before upgrading to 2.0, follow the [live-server upgrade checklist (English)](docs/upgrade_to_2_0_0.md), including backups, Docker prerequisites and enabling the personal classic/modern layout choice for technicians and ticket coordinators.
 
@@ -21,6 +21,10 @@ For a new installation, start with [INSTALL.md (English)](INSTALL.md): Debian 13
 ## Development roadmap
 
 [In progress](ROADMAP.md#in-progress) · [Planned next](ROADMAP.md#planned-next) · [Later](ROADMAP.md#later) · [Recently released](ROADMAP.md#recently-released)
+
+## New in 2.0.5
+
+Security updates to PHP dependencies, Apache protection and release packaging. [Read the security release notes](#latest-release-notes) before upgrading.
 
 ## New in 2.0.4
 
@@ -187,35 +191,37 @@ Visible features depend on enabled settings, company access, and role permission
 
 ## Packages
 
-- Current exported release: `2.0.4`.
-- Fresh installation package: `packages/driftpunkt-install-2.0.4.zip`
-- Newest cumulative upgrade package: `packages/driftpunkt-upgrade-2.0.4.zip`
+- Current exported release: `2.0.5`.
+- Fresh installation package: `packages/driftpunkt-install-2.0.5.zip`
+- Newest cumulative upgrade package: `packages/driftpunkt-upgrade-2.0.5.zip`
 - Older upgrade packages are kept as fallback and history, up to the latest 3 upgrade builds available during export.
 - SHA-256 checksum files are generated beside every package.
 - Public README assets exported here: 20.
 
 ## Latest Release Notes
 
-These notes are copied from the packaged release metadata for the current exported version.
+### Driftpunkt 2.0.5
 
-### Driftpunkt 2.0.4
+**Security release.** Please upgrade promptly. This release fixes vulnerable Symfony, Twig, Guzzle PSR-7 and MIME parser dependencies and hardens Apache file access. Production Composer audits reported zero advisories at release verification.
 
-### Coordinator queue
+**Existing sites** — download `driftpunkt-upgrade-2.0.5.zip`. **New sites** — download `driftpunkt-install-2.0.5.zip`. Use the release ZIPs with bundled dependencies. The automatic GitHub source archives contain the distribution repository.
 
-- Open buttons keep their button text colour instead of inheriting the queue link colour. This restores readable contrast across portal themes.
+[Uppgraderingsguide på svenska](https://github.com/K3NT4/Driftpunkt/blob/v2.0.5/docs/Driftpunkt-2.0.5-uppgraderingsguide.md) · [English upgrade instructions](https://github.com/K3NT4/Driftpunkt/blob/v2.0.5/README.md#upgrade-an-existing-installation)
 
-### Role guides
+1. Verify the SHA-256 below and check 64-bit PHP 8.4.29+ within 8.4 or 8.5.14+ within 8.5 for web, CLI and workers. Composer 2.11.4 is bundled.
+2. Pause writes and background jobs. Back up the database, files, attachments, branding and encryption secrets together. Test recovery before upgrading.
+3. Point the web root to the application's `htdocs/`. Review historical access logs if the whole project was exposed. Check overrides, HTTPS and anonymous file protection.
+4. Apply the upgrade once. No new migrations from 2.0.4. Docker users should rebuild and recreate both app and scheduler, preserving data volumes and secrets.
+5. Verify cache, login, TOTP, permissions, attachments and mail before resuming jobs. If checks fail, keep the site isolated and restore a matching backup.
 
-- The coordinator guide now explains queue work, unknown senders (Other customers), phone tickets, merging duplicates and personal settings.
-- A separate technician guide explains daily ticket work, customer replies and internal notes, attachments, follow-up, knowledge support and personal settings.
-- Both guides are available in Swedish, English and Norwegian and work in classic and modern layouts.
-- Technicians and ticket coordinators can mark their guide as read and choose to hide it from the menu. Hiding requires the read acknowledgement. Settings keeps a direct link to the guide and lets the user show it in the menu again.
-- Guide choices are stored per account and role. They do not change other users’ menus or access permissions.
+Validation included 1,310 passing functional and service tests in isolated groups. Three existing visual test discrepancies reproduced on 2.0.4.
 
-### Upgrading
+#### SHA-256
 
-- No new database migrations. Use the upgrade archive and follow the [2.0.1 upgrade checklist](docs/upgrade_to_2_0_1.md).
-- Guides remain visible until the user explicitly marks them as read and chooses to hide them.
+```text
+8e86c4fa067176d16ff142b14abaf7bb14f70bd555a5ef4b120de21fabb19837  driftpunkt-install-2.0.5.zip
+933cdb484e9ca04a6495cb8fb3c0bf6a0c08f5db7bbf396af674237743e83fdc  driftpunkt-upgrade-2.0.5.zip
+```
 
 ## What This Repository Contains
 
@@ -227,7 +233,7 @@ These notes are copied from the packaged release metadata for the current export
 
 ## Current Runtime Requirements
 
-- PHP `~8.4.27 || ~8.5.12`: 8.4.27 or later within 8.4, or 8.5.12 or later within 8.5. PHP 8.5.11 does not meet these requirements.
+- PHP `~8.4.29 || ~8.5.14`: 8.4.29 or later within 8.4, or 8.5.14 or later within 8.5. PHP 8.5.11 does not meet these requirements.
 - PHP extensions: `ctype`, `curl`, `fileinfo`, `gd` (JPEG/PNG/FreeType), `iconv`, `intl`, `mbstring`, `openssl`, `pdo`, `pdo_mysql`, `xml`, and `zip`; `opcache` is recommended.
 - MariaDB 10.11 or later, Composer 2 for deployment and platform checks, and a web server with its document root set to `htdocs/`.
 - Production must use `APP_ENV=prod` and `APP_DEBUG=0`. The archives contain production `vendor/` dependencies without development bundles or PHPUnit.
@@ -258,7 +264,7 @@ Use the install package for a new server, NAS, or clean application directory.
 
 ```bash
 cd packages
-sha256sum -c driftpunkt-install-2.0.4.zip.sha256
+sha256sum -c driftpunkt-install-2.0.5.zip.sha256
 ```
 
 3. Create a clean application directory on the target server or NAS.
@@ -291,10 +297,10 @@ sudo apt-get update
 sudo apt-get install -y unzip
 ```
 
-2. Download or copy `driftpunkt-install-2.0.4.zip` and `driftpunkt-install-2.0.4.zip.sha256` to the server, then verify the package:
+2. Download or copy `driftpunkt-install-2.0.5.zip` and `driftpunkt-install-2.0.5.zip.sha256` to the server, then verify the package:
 
 ```bash
-sha256sum -c driftpunkt-install-2.0.4.zip.sha256
+sha256sum -c driftpunkt-install-2.0.5.zip.sha256
 ```
 
 3. Unpack the release into `/var/www/driftpunkt`:
@@ -302,9 +308,9 @@ sha256sum -c driftpunkt-install-2.0.4.zip.sha256
 ```bash
 rm -rf /tmp/driftpunkt-install
 mkdir -p /tmp/driftpunkt-install
-unzip driftpunkt-install-2.0.4.zip -d /tmp/driftpunkt-install
+unzip driftpunkt-install-2.0.5.zip -d /tmp/driftpunkt-install
 sudo mkdir -p /var/www/driftpunkt
-sudo cp -a /tmp/driftpunkt-install/driftpunkt-install-2.0.4/. /var/www/driftpunkt/
+sudo cp -a /tmp/driftpunkt-install/driftpunkt-install-2.0.5/. /var/www/driftpunkt/
 cd /var/www/driftpunkt
 ```
 
@@ -363,10 +369,10 @@ Attachment ZIP archiving is configured under **Administration → Settings → T
 
 This flow uses the Docker Compose stack included inside the install package. Adjust `/volume1/docker/driftpunkt` to the application path used by your NAS.
 
-1. Copy `driftpunkt-install-2.0.4.zip` and `driftpunkt-install-2.0.4.zip.sha256` to the NAS, then verify the package:
+1. Copy `driftpunkt-install-2.0.5.zip` and `driftpunkt-install-2.0.5.zip.sha256` to the NAS, then verify the package:
 
 ```bash
-sha256sum -c driftpunkt-install-2.0.4.zip.sha256
+sha256sum -c driftpunkt-install-2.0.5.zip.sha256
 ```
 
 2. Unpack the release into a persistent NAS folder:
@@ -374,8 +380,8 @@ sha256sum -c driftpunkt-install-2.0.4.zip.sha256
 ```bash
 rm -rf /tmp/driftpunkt-install
 mkdir -p /tmp/driftpunkt-install /volume1/docker/driftpunkt
-unzip driftpunkt-install-2.0.4.zip -d /tmp/driftpunkt-install
-cp -a /tmp/driftpunkt-install/driftpunkt-install-2.0.4/. /volume1/docker/driftpunkt/
+unzip driftpunkt-install-2.0.5.zip -d /tmp/driftpunkt-install
+cp -a /tmp/driftpunkt-install/driftpunkt-install-2.0.5/. /volume1/docker/driftpunkt/
 cd /volume1/docker/driftpunkt
 ```
 
@@ -434,6 +440,8 @@ Enable this first on a test inbox. For multiple application servers, configure a
 
 ## Upgrade an existing installation
 
+[Steg för steg på svenska](docs/Driftpunkt-2.0.5-uppgraderingsguide.md) · [Security prerequisites](#latest-release-notes)
+
 1. Use the newest cumulative `driftpunkt-upgrade-*.zip` package first. It contains the full current codebase and is the normal path even when the installed site is several releases behind.
 2. Back up the database and application files before applying the upgrade.
    Preserve `.env.local` and its `APP_SECRET` in an encrypted, restore-tested backup. The secret is required to unwrap the stored MFA encryption key. Include `var/share`, `var/ticket_attachments`, `var/ticket_attachment_archives`, `var/incoming_mail_attachments`, and uploaded branding in `htdocs/assets/branding`, plus external storage paths if configured.
@@ -441,7 +449,7 @@ Enable this first on a test inbox. For multiple application servers, configure a
 
 ```bash
 cd packages
-sha256sum -c driftpunkt-upgrade-<version>.zip.sha256
+sha256sum -c driftpunkt-upgrade-2.0.5.zip.sha256
 ```
 
 4. Update and verify the PHP engine for both web and background jobs before applying the ZIP. Keep `APP_ENV=prod` and `APP_DEBUG=0`, then apply the package through the Driftpunkt admin update flow when available, or unpack it according to your deployment procedure. Preserve the existing environment and `APP_SECRET`; do not run `composer update` on the server.
@@ -451,13 +459,13 @@ sha256sum -c driftpunkt-upgrade-<version>.zip.sha256
 8. Verify login, ticket creation, customer/technician portals, status page, and background jobs before leaving maintenance mode.
 9. Verify `systemctl --failed`, mail polling, and the attachment-archive service log after its first scheduled run.
 
-Installations still on 1.x must follow the [live-server upgrade checklist for 2.0](docs/upgrade_to_2_0_0.md) first. Between 2.0 releases, follow [the 2.0.1 upgrade checklist](docs/upgrade_to_2_0_1.md); 2.0.2, 2.0.3 and 2.0.4 add no database migrations.
+Installations still on 1.x must follow the [live-server upgrade checklist for 2.0](docs/upgrade_to_2_0_0.md) first. Between 2.0 releases, follow [the 2.0.1 upgrade checklist](docs/upgrade_to_2_0_1.md); 2.0.2, 2.0.3, 2.0.4 and 2.0.5 add no database migrations.
 
 ## Available upgrade packages
 
+- `packages/driftpunkt-upgrade-2.0.5.zip`
 - `packages/driftpunkt-upgrade-2.0.4.zip`
 - `packages/driftpunkt-upgrade-2.0.3.zip`
-- `packages/driftpunkt-upgrade-2.0.2.zip`
 
 ## Notes
 

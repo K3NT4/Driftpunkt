@@ -1,6 +1,6 @@
 # Public Export Manifest
 
-Created: 2026-11-26T19:15:02+01:00
+Created: 2026-12-18T09:00:03+01:00
 
 ## Export Policy
 
@@ -17,11 +17,10 @@ Created: 2026-11-26T19:15:02+01:00
 
 | Type | Version | Package | SHA-256 |
 | --- | --- | --- | --- |
-| install | 2.0.4 | `packages/driftpunkt-install-2.0.4.zip` | `9beeb9cd333e524a474ff69d7181f951c5eaf76d51a38b1c10874bdb48abe3f4` |
+| install | 2.0.5 | `packages/driftpunkt-install-2.0.5.zip` | `8e86c4fa067176d16ff142b14abaf7bb14f70bd555a5ef4b120de21fabb19837` |
+| upgrade | 2.0.5 | `packages/driftpunkt-upgrade-2.0.5.zip` | `933cdb484e9ca04a6495cb8fb3c0bf6a0c08f5db7bbf396af674237743e83fdc` |
 | upgrade | 2.0.4 | `packages/driftpunkt-upgrade-2.0.4.zip` | `e4fc09d3f2dc22ec4e0d704ac17cb40a67e3ba2931867a53e350428b341cebc2` |
-
 | upgrade | 2.0.3 | `packages/driftpunkt-upgrade-2.0.3.zip` | `cb36cf2e90432ef25b5ce40d294d1648f810e2c2ad15e59c626fc1845ea27d03` |
-| upgrade | 2.0.2 | `packages/driftpunkt-upgrade-2.0.2.zip` | `cef7584d135bdfd761774493aaa3611720a6abd8446dbe41877f5ce28e37bce3` |
 
 ## Exported README Assets
 
