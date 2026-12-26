@@ -4,20 +4,11 @@ Track what's in progress, what's planned, and what's shipped. Priorities may cha
 
 ## In progress
 
-No roadmap items are currently listed as in progress.
+Driftpunkt 2.0.6 closes out 2026. Thank you to everyone who tested an upgrade, reported an issue or shared how your team works. Happy New Year!
 
 ## Planned next
 
-### Driftpunkt 2.0.6 – Reliable backups and safer upgrades
-
-Complete this release before resuming the feature work below.
-
-- **Check the installation before upgrading.** Verify PHP requirements, available disk space, file permissions and pending jobs. Flag unsafe web roots and explain any checks the operator must perform manually.
-- **Verify the code backup before replacing files.** Stop the upgrade if a required file cannot be read, the ZIP cannot be written or closed, or the archive fails integrity or completeness checks. Show the cause and recovery steps to the super admin.
-- **Test failure and recovery.** Cover unreadable files, insufficient space and corrupt archives. Verify that a failed backup leaves the installed version intact and that a valid backup can be restored.
-- **Clean up old staging directories safely.** Preserve active and queued upgrades and files needed for recovery.
-
-### Feature work after 2.0.6
+### 2027 priorities after 2.0.6
 
 - **Manage “Next step” from the admin page.** Show the callout above Ticket settings by default. Give admins a setting to hide it for everyone or turn it back on.
 - **Move tickets before removing a company.** Let admins and super admins transfer all of a company's tickets to another company under the same parent company before removing the original company.
@@ -44,6 +35,15 @@ Complete this release before resuming the feature work below.
 - **Add approval steps for selected requests.** Let designated approvers approve or decline requests such as access changes or purchases before work proceeds.
 
 ## Recently released
+
+### 2.0.6 – Reliable backups and safer upgrades · 26 December 2026
+
+- The updater checks PHP, dependencies, permissions, free space and pending jobs. It flags web roots that need a manual check.
+- Before replacing code, it checks staged files and verifies the new backup against the original files. The run log explains how to recover from failures.
+- Job cleanup can remove old staging directories while preserving backups and pending work.
+- Symfony 8.1 received patch updates and Twig moved to 3.32.1. No new database migrations.
+
+### Earlier releases
 
 - **2.0.5** – Security updates for dependencies, Apache file access and release packaging.
 - **2.0.4** – Guides for technicians and ticket coordinators, and readable buttons in the coordinator queue.
